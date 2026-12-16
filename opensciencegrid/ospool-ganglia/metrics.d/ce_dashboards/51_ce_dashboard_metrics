@@ -43,12 +43,15 @@
 ]
 [
   Aggregate = "SUM";
-  Name   = strcat("Cpus_Project ",ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown"));
+  Name   = "CpusProject";
   Desc   = "Number of CPU cores provisioned per project";
   Value  = Cpus;
   Units  = "cores";
   Requirements = ( State == "Claimed" || State=="Preempting" );
   TargetType = "Machine";
+  PrometheusLabels = [
+    project = ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown");
+  ];
 ]
 [
   Aggregate = "SUM";
@@ -70,12 +73,15 @@
 ]
 [
   Aggregate = "SUM";
-  Name   = strcat("Memory_Project ",ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown"));
+  Name   = "MemoryProject";
   Desc   = "Amount of memory provisioned per project";
   Value  = Memory;
   Units  = "megabytes";
   Requirements = ( State == "Claimed" || State=="Preempting" );
   TargetType = "Machine";
+  PrometheusLabels = [
+    project = ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown");
+  ];
 ]
 [
   Aggregate = "SUM";
@@ -97,12 +103,15 @@
 ]
 [
   Aggregate = "SUM";
-  Name   = strcat("Disk_Project ",ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown"));
+  Name   = "DiskProject";
   Desc   = "Amount of disk provisioned per project";
   Value  = Disk/1024.0/1024;
   Units  = "gigabytes";
   Requirements = ( State == "Claimed" || State=="Preempting" );
   TargetType = "Machine";
+  PrometheusLabels = [
+    project = ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown");
+  ];
 ]
 [
   Aggregate = "SUM";
@@ -124,12 +133,15 @@
 ]
 [
   Aggregate = "SUM";
-  Name   = strcat("Gpus_Project ",ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown"));
+  Name   = "GpusProject";
   Desc   = "Number of GPUs provisioned per project";
   Value  = Gpus;
   Units  = "devices";
   Requirements = Gpus =!= UNDEFINED && ( State == "Claimed" || State=="Preempting" );
   TargetType = "Machine";
+  PrometheusLabels = [
+    project = ifThenElse(ProjectName=!=UNDEFINED,ProjectName,replaceall("^[^.]*\\.|\\..+@.+$", AccountingGroup,"")?:"Unknown");
+  ];
 ]
 [
   Aggregate = "SUM";
